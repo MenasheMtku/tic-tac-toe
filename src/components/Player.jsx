@@ -1,40 +1,46 @@
 import { useState } from "react";
+import Mark from "./Mark";
 
-export default function Player({
-  initialName,
-  symbol,
-  isActive,
-  onChangeName,
-}) {
-  const [playerName, setPlayerName] = useState(initialName);
-  const [isEditing, setIsEditing] = useState(false);
+export default function Player({ symbol, name, wins, isActive, onRename }) {
+  const [draft, setDraft] = useState(null);
+  const isEditing = draft !== null;
 
-  const handelEditing = e => {
-    setIsEditing(editing => !editing);
-    // console.log(isEditing);
-    if (isEditing) {
-      onChangeName(symbol, playerName);
-    }
-  };
-  const handleChange = e => {
-    setPlayerName(e.target.value);
-  };
-  let editablePlayerName = <span className="player-name">{playerName}</span>;
-
-  if (isEditing) {
-    editablePlayerName = (
-      <input type="text" required value={playerName} onChange={handleChange} />
-    );
+  function save(event) {
+    event.preventDefault();
+    const trimmed = draft.trim();
+    if (trimmed) onRename(symbol, trimmed);
+    setDraft(null);
   }
+
   return (
-    <li className={isActive ? "active" : undefined}>
-      <span className="player">
-        {editablePlayerName}
-        <span className="player-symbol">{symbol}</span>
-      </span>
-      <button onClick={e => handelEditing(e)}>
-        {isEditing ? "Save" : "Edit"}
-      </button>
+    <li className={`player ${isActive ? "is-active" : ""}`}>
+      <Mark symbol={symbol} className="player-mark" />
+      {isEditing ? (
+        <form onSubmit={save}>
+          <input
+            autoFocus
+            maxLength={14}
+            value={draft}
+            aria-label={`Name for player ${symbol}`}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && setDraft(null)}
+          />
+          <button type="submit" className="link">Save</button>
+        </form>
+      ) : (
+        <>
+          <span className="player-name">{name}</span>
+          <button
+            type="button"
+            className="link"
+            aria-label={`Rename ${name}`}
+            onClick={() => setDraft(name)}
+          >
+            Rename
+          </button>
+        </>
+      )}
+      <span className="wins">{wins === 1 ? "1 win" : `${wins} wins`}</span>
     </li>
   );
 }

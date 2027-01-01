@@ -1,6 +1,12 @@
-# tic-tac-toe
-A Tic-Tac-Toe game built with React is a classic example of how to use components, state management, and event handling in a React application
-# -tic-tac-toe
-# tic-tac-toe
-# tic-tac-toe
-# tic-tac-toe
+# Tic-Tac-Toe
+
+Two-player Tic-Tac-Toe built with React and Vite.
+
+- Hand-drawn X and O, with a line through the winning row
+- Score across rounds, undo, editable player names
+- Keyboard and screen reader friendly; respects reduced motion
+
+```bash
+npm install
+npm run dev
+```
